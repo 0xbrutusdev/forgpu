@@ -1,0 +1,16 @@
+export const models=[
+  ['flux-schnell','FLUX.1 [schnell]','Image',.004,'1 megapixel'],
+  ['z-image-turbo','Z-Image Turbo','Image',.008,'1 image'],
+  ['p-image','P-Image','Image',.005,'1 image'],
+  ['flux-dev','FLUX.1 [dev]','Image',.012,'1 image'],
+  ['qwen-image','Qwen Image','Image',.02,'1 image'],
+  ['seedream-4','Seedream 4.0','Image',.027,'1 image'],
+  ['wan-2-6-image','WAN 2.6 Image','Image',.03,'1 image'],
+  ['pruna-video','Pruna Video','Video',.15,'5 seconds'],
+  ['wan-2-6-video','WAN 2.6 Video','Video',.5,'5 seconds'],
+  ['vidu-q3','Vidu Q3','Video',.75,'5 seconds'],
+  ['seedance-2-5','Seedance 2.5','Video',.9,'5 seconds'],
+  ['minimax-speech','MiniMax Speech','Voice',.08,'1,000 characters'],
+  ['chatterbox-turbo','Chatterbox Turbo','Voice',.06,'1,000 characters'],
+  ['trellis','TRELLIS','3D',.03,'1 asset'],
+].map(([id,name,kind,price,unit])=>({id,name,kind,price,unit}));
