@@ -1,0 +1,7 @@
+# Forge banner v2
+
+Built-in imagegen edit. Final asset: `public/branding/forge-bnb-banner-v2.png`.
+
+## Prompt
+
+Refine the attached Forge GPU banner. Main correction: the F avatar/emblem and FORGE wordmark are too large and feel pasted onto the scene. Make the branding smaller, balanced, and naturally integrated with the GPU. Produce ONE final banner, exact 3:1 aspect ratio. Keep the recognizable angular F silhouette and black/gold palette. Layout with ample negative space: left 42% contains a compact brand lockup centered vertically, consisting of a complete F mark about 19% of canvas HEIGHT followed by the word FORGE about 11% of canvas HEIGHT, aligned together horizontally. Do NOT put the F on a square tile. Gold or light-metal emblem and refined white wordmark, subtle warm glow matching the GPU lighting. All logo and lettering must be comfortably inside the canvas, with at least 8% horizontal outer margin and 15% vertical outer margin. Right 46% contains one realistic premium three-fan GPU, with a smaller secondary card behind it, scaled to fit completely within the canvas and breathing room around it. Keep at least 6% empty separation between brand lockup and hardware. Calm black background, restrained gold rim lighting, no bright yellow blob behind the logo, elegant even composition. Remove all other text. ONLY text is FORGE, exact spelling. No crop, no overlap, no stretched logo, no watermark. Maintain realistic hardware materials and clean premium brand treatment.

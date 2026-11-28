@@ -32,7 +32,7 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
   d.documentElement.setAttribute('data-brand','bnb');
   d.querySelector('meta[name="color-scheme"]')?.setAttribute('content','light');
   d.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(el=>el.remove());
-  d.head.insertAdjacentHTML('beforeend','<meta name="theme-color" content="#ffffff"><link rel="icon" type="image/png" href="/branding/forge-bnb-avatar.png"><link rel="apple-touch-icon" href="/branding/forge-bnb-avatar.png"><meta property="og:site_name" content="Forge"><meta property="og:title" content="Forge — The onchain GPU cloud"><meta property="og:image" content="/branding/forge-bnb-banner.png"><meta property="og:image:alt" content="Forge on BNB Chain"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/branding/forge-bnb-banner.png">');
+  d.head.insertAdjacentHTML('beforeend','<meta name="theme-color" content="#ffffff"><link rel="icon" type="image/png" href="/branding/forge-bnb-avatar.png"><link rel="apple-touch-icon" href="/branding/forge-bnb-avatar.png"><meta property="og:site_name" content="Forge"><meta property="og:title" content="Forge — The onchain GPU cloud"><meta property="og:image" content="/branding/forge-bnb-banner-v2.png"><meta property="og:image:alt" content="Forge on BNB Chain"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/branding/forge-bnb-banner-v2.png">');
   for(const logo of d.querySelectorAll('svg')) {
     if(logo.querySelector('#header-logo-mark,#footer-logo-mark,#route-texel-mark'))logo.outerHTML='<img class="bnb-avatar" src="/branding/forge-bnb-avatar.png" alt="" width="40" height="40" decoding="async">';
   }
