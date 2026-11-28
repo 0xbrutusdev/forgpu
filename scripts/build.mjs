@@ -26,6 +26,23 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
     if (/^https?:\/\/texel\.run/.test(href)) link.setAttribute('href',href.replace(/^https?:\/\/texel\.run/,'' )||'/');
   }
   const route=file==='index.html'?'/':'/'+file.replace('.html','');
+  d.documentElement.setAttribute('data-brand','bnb');
+  d.querySelector('meta[name="color-scheme"]')?.setAttribute('content','dark');
+  d.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(el=>el.remove());
+  d.head.insertAdjacentHTML('beforeend','<meta name="theme-color" content="#0b0e11"><link rel="icon" type="image/png" href="/branding/texel-bnb-avatar.png"><link rel="apple-touch-icon" href="/branding/texel-bnb-avatar.png"><meta property="og:image" content="/branding/texel-bnb-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/branding/texel-bnb-banner.png">');
+  for(const logo of d.querySelectorAll('svg')) {
+    if(logo.querySelector('#header-logo-mark,#footer-logo-mark'))logo.outerHTML='<img class="bnb-avatar" src="/branding/texel-bnb-avatar.png" alt="" width="40" height="40" decoding="async">';
+  }
+  // Replace explicit light surfaces while retaining semantic utility behavior.
+  for(const element of d.querySelectorAll('[class]')){
+    for(const [from,to] of [['bg-white','bg-surface'],['bg-gray-50','bg-subtle'],['text-gray-950','text-ink']])if(element.classList.contains(from))element.classList.replace(from,to);
+  }
+  const goldStops=['#b77e06','#f0b90b','#fff3bd','#ffd45a','#c58c08'];
+  const oldStops=['#7fbfff','#e4f1ff','#ffc08a','#ff9fbf','#c3adf7'];
+  for(const stop of d.querySelectorAll('stop')){
+    const index=oldStops.indexOf(stop.getAttribute('stop-color'));
+    if(index>=0)stop.setAttribute('stop-color',goldStops[index]);
+  }
   if(route==='/') {
     // Chain-specific products cannot be ported by changing their names.
     for(const heading of d.querySelectorAll('h4')) {
@@ -51,7 +68,7 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
   }
   for(const node of d.querySelectorAll('main .animate-pulse')){node.setAttribute('data-loading-placeholder','');}
   for(const node of d.querySelectorAll('main [role="status"]')) if(node.textContent.includes('Checking which GPUs')) node.textContent='Reference prices. Live availability requires a configured provider.';
-  d.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/app/fork.css"><script type="module" src="/app/app.js"></script>');
+  d.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/app/fork.css"><link rel="stylesheet" href="/app/bnb-theme.css"><script type="module" src="/app/app.js"></script>');
   html=d.toString().replaceAll('Robinhood Chain','BNB Smart Chain').replaceAll('Robinhood','BNB Smart Chain').replaceAll('USDG','USDT').replace(/\bETH\b/g,'BNB').replace(/\$NVDA, \$SPCX, \$ANT, or \$TTEQ/g,'BSC tokens after integration').replace(/0x[a-fA-F0-9]{40}/g,'Contract not configured');
   const target=route==='/'?'dist':'dist'+route;
   await mkdir(target,{recursive:true});await writeFile(target+'/index.html',html);
