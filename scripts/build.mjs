@@ -3,6 +3,7 @@ import { parseHTML } from 'linkedom';
 import { pages } from '../src/pages.js';
 import { heroMarkup } from '../src/hero-markup.js';
 import { highlightChainText } from '../src/brand.js';
+import { config } from '../src/config.js';
 import { createHash } from 'node:crypto';
 const version=async path=>createHash('sha256').update(await readFile(path)).digest('hex').slice(0,12);
 const assetVersions=Object.fromEntries(await Promise.all(['fork.css','bnb-theme.css','app.js'].map(async file=>[file,await version('src/'+file)])));
@@ -57,7 +58,7 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
     }
     const answers={
       'What is Earn?':'Earn is an upcoming rewards feature.',
-      'Is $TEXEL live?':'$TEXEL is not available on BNB Smart Chain yet.',
+      'Is $TEXEL live?':'Find the $FORGE contract address and BscScan link in the token section below.',
       'When can I start?':'Connect your wallet to browse models, explore GPUs, and choose your preferences.',
       'How do I pay?':'Choose $FORGE, USDT or BNB in Billing to fund Forge credits for AI outputs and GPU rentals. $FORGE pricing requires a quote; token payments are coming soon.',
     };
@@ -81,6 +82,13 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
   // Keep the source captures and vendor provenance intact for attribution.
   html=html.replace(/texel\.run/gi,'Forge').replace(/texel/g,'forge').replace(/Texel/g,'Forge').replace(/TEXEL/g,'FORGE');
   const {document:branded}=parseHTML(html);
+  if(config.forgeToken){
+    if(!/^0x[\da-f]{40}$/i.test(config.forgeToken))throw new Error('Invalid Forge token address.');
+    const contract=`<div class="forge-contract"><p class="text-xs text-muted">$FORGE contract address</p><code>${config.forgeToken}</code><div class="bsc-actions"><button type="button" class="bsc-button secondary" data-copy-forge aria-label="Copy contract address">Copy CA</button><a class="bsc-button secondary" href="https://bscscan.com/token/${config.forgeToken}" target="_blank" rel="noopener noreferrer">View on BscScan</a></div></div>`;
+    const token=branded.querySelector('.forge-token-card > div');
+    if(token)token.insertAdjacentHTML('beforeend',contract);
+    if(route==='/docs')branded.querySelector('#integration')?.insertAdjacentHTML('beforeend',contract);
+  }
   highlightChainText(branded.body);
   html=branded.toString();
   const target=route==='/'?'dist':'dist'+route;

@@ -5,7 +5,7 @@ export const config = Object.freeze({
   apiBase: null,
   creditsContract: null,
   paymentToken: null,
-  forgeToken: null,
+  forgeToken: '0xB4f59353302EC4d26F4bE143CdF6546959a37777',
   walletConnectProjectId: null,
   // Payment settlement must be verified by the backend before crediting a balance.
   paymentsEnabled: false,

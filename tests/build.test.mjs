@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {parseHTML} from 'linkedom';
+import {config} from '../src/config.js';
 const routes=['','catalog','playground','3d','outputs','marketplace','instances','serverless','ssh-keys','overview','billing','api','settings','blog','docs','roadmap','changelog','analytics','receipts'];
 test('all generated routes use local modules and contain no upstream runtime or legacy chain',async()=>{
   for(const route of routes){const text=await readFile(`dist/${route?route+'/':''}index.html`,'utf8');const{document:d}=parseHTML(text);
     assert.ok(d.querySelector('main'),route);assert.ok(d.querySelector('script[src^="/app/app.js?v="]'),route);
     assert.doesNotMatch(text,/texel/i,`${route}: legacy brand in generated content`);
-    assert.doesNotMatch(text,/Robinhood|4663|0x1237|self\.__next|<script[^>]+src="\/_next|0x[a-f\d]{40}/i,route);
+    assert.doesNotMatch(text,/Robinhood|4663|0x1237|self\.__next|<script[^>]+src="\/_next/i,route);
+    for(const address of text.match(/0x[a-f\d]{40}/gi)||[])assert.equal(address,config.forgeToken,`${route}: unexpected contract address`);
     assert.equal(d.querySelectorAll('[id^="S:"],template[id^="B:"]').length,0,route);
     for(const node of d.querySelectorAll('[src],link[rel="stylesheet"],a[href]')){
       const url=node.getAttribute('src')||node.getAttribute('href');if(!url?.startsWith('/')||url.startsWith('//'))continue;

@@ -56,7 +56,11 @@ document.addEventListener('click',event=>{
   if(button.getAttribute('role')==='radio')return selectRadio(button);
   if(button.getAttribute('role')==='tab')return activateTab(button);
   if(button.hasAttribute('aria-controls')){const panel=document.getElementById(button.getAttribute('aria-controls'));if(panel){const expanded=button.getAttribute('aria-expanded')!=='true';$$('button[aria-expanded="true"][aria-controls]').filter(x=>x!==button).forEach(x=>{document.getElementById(x.getAttribute('aria-controls')).hidden=true;x.setAttribute('aria-expanded','false');});panel.hidden=!expanded;button.setAttribute('aria-expanded',String(expanded));}return;}
-  if(label==='Copy contract address')return unavailable();
+  if(label==='Copy contract address'||button.hasAttribute('data-copy-forge')){
+    if(config.forgeToken&&navigator.clipboard?.writeText)navigator.clipboard.writeText(config.forgeToken).then(()=>toast('Contract address copied.')).catch(()=>toast('Select and copy the contract address above.'));
+    else toast('Select and copy the contract address above.');
+    return;
+  }
 });
 function activateTab(button){const list=button.closest('[role="tablist"]');$$('[role="tab"]',list).forEach(tab=>{const active=tab===button;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;const panel=document.getElementById(tab.getAttribute('aria-controls'));if(panel)panel.hidden=!active;});}
 document.addEventListener('keydown',event=>{
