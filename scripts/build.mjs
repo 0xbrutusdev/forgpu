@@ -2,6 +2,7 @@ import { readFile,writeFile,readdir,mkdir,cp } from 'node:fs/promises';
 import { parseHTML } from 'linkedom';
 import { pages } from '../src/pages.js';
 import { heroMarkup } from '../src/hero-markup.js';
+import { highlightChainText } from '../src/brand.js';
 import { createHash } from 'node:crypto';
 const version=async path=>createHash('sha256').update(await readFile(path)).digest('hex').slice(0,12);
 const assetVersions=Object.fromEntries(await Promise.all(['fork.css','bnb-theme.css','app.js'].map(async file=>[file,await version('src/'+file)])));
@@ -50,21 +51,23 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
     // Chain-specific products cannot be ported by changing their names.
     for(const heading of d.querySelectorAll('h4')) {
       const text=heading.textContent;
-      const replacements=text.includes('yield of your stocks')?['Earn','Rewards are coming soon.']:text.includes('Pay with $NVDA')?['Pay with BSC assets','More payment options are coming soon.']:text.includes('Pay with $TEXEL')?['Pay with $TEXEL','Token payments are coming soon.']:text.includes('x402 per request')?['x402 per request','Review the payment requirements for each request.']:null;
+      const replacements=text.includes('yield of your stocks')?['Earn','Rewards are coming soon.']:text.includes('Pay with $NVDA')?['Pay with BSC assets','Choose USDT or BNB for Forge credits.']:text.includes('Pay with $TEXEL')?['Pay with $FORGE','Use $FORGE for Forge credits to pay for AI outputs and GPU rentals. Token payments coming soon.']:text.includes('x402 per request')?['x402 per request','Review the payment requirements for each request.']:null;
       if(replacements){heading.textContent=replacements[0];const p=heading.parentElement.querySelector('p');if(p)p.textContent=replacements[1];}
     }
     const answers={
       'What is Earn?':'Earn is an upcoming rewards feature.',
       'Is $TEXEL live?':'$TEXEL is not available on BNB Smart Chain yet.',
       'When can I start?':'Connect your wallet to browse models, explore GPUs, and choose your preferences.',
-      'How do I pay?':'Choose a payment method in Billing and review availability before continuing.',
+      'How do I pay?':'Choose $FORGE, USDT or BNB in Billing to fund Forge credits for AI outputs and GPU rentals. $FORGE pricing requires a quote; token payments are coming soon.',
     };
     for(const detail of d.querySelectorAll('details')){const title=detail.querySelector('summary')?.textContent.trim();if(answers[title])detail.querySelector('div').textContent=answers[title];}
-    for(const p of d.querySelectorAll('p'))if(/with USDG, ETH, \$TEXEL/.test(p.textContent))p.textContent=p.textContent.replace(/USDG, ETH, \$TEXEL, \$NVDA, \$SPCX, \$ANT, or \$TTEQ/g,'USDT or BNB');
+    for(const p of d.querySelectorAll('p'))if(/with USDG, ETH, \$TEXEL/.test(p.textContent))p.textContent=p.textContent.replace(/USDG, ETH, \$TEXEL, \$NVDA, \$SPCX, \$ANT, or \$TTEQ/g,'$FORGE, USDT or BNB');
+    const introduction=d.querySelector('#top h1')?.nextElementSibling;
+    if(introduction)introduction.textContent='The onchain GPU cloud on BNB Smart Chain. Choose $FORGE, USDT or BNB for Forge credits, shared across AI outputs and GPU rentals. For you or your agent.';
     const hero=d.querySelector('#top .relative.aspect-\\[1\\/0\\.875\\]');
     if(hero)hero.outerHTML=heroMarkup;
   }
-  for(const el of d.querySelectorAll('[id="earn"],[id="token"],[id="texel"]')) el.innerHTML=el.id==='earn'?'<div class="bsc-card"><h2>Earn</h2><p>Coming soon.</p></div>':'<div class="bsc-card forge-token-card"><img src="/branding/forge-token.png" width="128" height="128" alt="Forge token" loading="lazy"><div><h2>$FORGE</h2><p>Coming soon.</p></div></div>';
+  for(const el of d.querySelectorAll('[id="earn"],[id="token"],[id="texel"]')) el.innerHTML=el.id==='earn'?'<div class="bsc-card"><h2>Earn</h2><p>Coming soon.</p></div>':'<div class="bsc-card forge-token-card"><img src="/branding/forge-token.png" width="128" height="128" alt="Forge token" loading="lazy"><div><h2>Pay with $FORGE</h2><p>Use $FORGE for Forge credits to pay for AI model outputs and GPU rentals on BNB Smart Chain. Token payments coming soon.</p><a class="bsc-button secondary" href="/billing">Explore payment options</a></div></div>';
   if (pages[route]) d.querySelector('main').innerHTML=pages[route];
   for (const button of d.querySelectorAll('button[disabled]')) {
     if (/Rent/.test(button.textContent)) {button.removeAttribute('disabled');button.removeAttribute('aria-busy');button.setAttribute('data-rent',button.getAttribute('aria-label')?.replace(/^Rent /,'')||'texel/auto');}
@@ -76,6 +79,9 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
   // Brand every generated route, including captured headings, ARIA labels and metadata.
   // Keep the source captures and vendor provenance intact for attribution.
   html=html.replace(/texel\.run/gi,'Forge').replace(/texel/g,'forge').replace(/Texel/g,'Forge').replace(/TEXEL/g,'FORGE');
+  const {document:branded}=parseHTML(html);
+  highlightChainText(branded.body);
+  html=branded.toString();
   const target=route==='/'?'dist':'dist'+route;
   await mkdir(target,{recursive:true});await writeFile(target+'/index.html',html);
 }

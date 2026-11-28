@@ -1,6 +1,7 @@
 import {config} from './config.js';
 import {connect} from './wallet.js';
 import {models} from './models.js';
+import {highlightChainText} from './brand.js';
 import {initHero} from './hero.js?v=realistic-2';
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
@@ -14,9 +15,9 @@ window.addEventListener('eip6963:announceProvider',event=>{const {info,provider}
 window.dispatchEvent(new Event('eip6963:requestProvider'));
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const save=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true;}catch{toast('Browser storage is unavailable. Changes were not saved.');return false;}};
-function toast(message){$('.bsc-toast')?.remove();const el=document.createElement('div');el.className='bsc-toast';el.setAttribute('role','status');el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),7000);}
+function toast(message){$('.bsc-toast')?.remove();const el=document.createElement('div');el.className='bsc-toast';el.setAttribute('role','status');el.textContent=message;highlightChainText(el);document.body.append(el);setTimeout(()=>el.remove(),7000);}
 const modal=document.createElement('dialog');modal.id='bsc-modal';document.body.append(modal);
-function showModal(title,body){modal.innerHTML=`<section class="bsc-card"><button class="bsc-close" aria-label="Close dialog" data-close>×</button><h2 id="bsc-modal-title">${escape(title)}</h2>${body}</section>`;modal.setAttribute('aria-labelledby','bsc-modal-title');if(!modal.open)modal.showModal();}
+function showModal(title,body){modal.innerHTML=`<section class="bsc-card"><button class="bsc-close" aria-label="Close dialog" data-close>×</button><h2 id="bsc-modal-title">${escape(title)}</h2>${body}</section>`;highlightChainText(modal);modal.setAttribute('aria-labelledby','bsc-modal-title');if(!modal.open)modal.showModal();}
 function unavailable(){showModal('Currently unavailable','<p>This action is currently unavailable.</p><button class="bsc-button" data-close>Close</button>');}
 function setAccount(value){account=/^0x[\da-f]{40}$/i.test(value||'')?value:null;$$('[data-wallet-address]').forEach(x=>x.textContent=account||'No wallet connected');$$('[data-connect]').forEach(x=>x.textContent=account?`${account.slice(0,6)}…${account.slice(-4)}`:'Connect wallet');const action=$('main form [data-output-action]');if(action){action.textContent=account?(path==='/3d'?'Make 3D asset':'Make output'):'Connect wallet';action.toggleAttribute('data-connect',!account);}}
 function onAccounts(accounts){setAccount(accounts?.[0]);}
@@ -85,7 +86,15 @@ document.addEventListener('submit',event=>{
 function renderSSH(){const list=$('#ssh-list');if(!list)return;const keys=read('texel-bsc:ssh',[]);list.innerHTML=keys.length?keys.map(k=>`<div class="bsc-note"><strong>${escape(k.name)}</strong><p style="overflow-wrap:anywhere">${escape(k.key)}</p><button class="bsc-button secondary" data-remove-key="${escape(k.id)}">Remove</button></div>`).join(''):'<p>No SSH keys yet.</p>';}
 renderSSH();
 if($('#settings-form')){const settings=read('texel-bsc:settings',{});for(const name of ['budget','idle'])if(settings[name])$(`[name="${name}"]`).value=settings[name];}
-function updateCreditPreview(){const form=$('#credits-form');if(!form)return;const amount=Number($('[name="amount"]',form).value);const bnb=$('[name="token"]',form).value==='BNB';$('#credits-preview').textContent=bnb?'Quote required':Number.isFinite(amount)&&amount>=5&&amount<=1000?`${(Math.floor(amount/.7*100)/100).toFixed(2)} credits`:'Enter 5–1,000 USDT';$('#quote-note').textContent=bnb?'BNB pricing requires a live exchange quote.':'Reference USDT pricing: 0.70 USDT per credit. A live quote is required before payment.';}
+function updateCreditPreview(){
+  const form=$('#credits-form');if(!form)return;
+  const input=$('[name="amount"]',form),token=$('[name="token"]',form).value,amount=Number(input.value),quoted=token!=='USDT',label=token==='FORGE'?'$FORGE':token;
+  input.min=quoted?'0.000001':'5';input.step=quoted?'any':'0.01';
+  if(quoted)input.removeAttribute('max');else input.max='1000';
+  $$('[data-amount]',form).forEach(button=>button.textContent=quoted?`${button.dataset.amount} ${label}`:`$${button.dataset.amount}`);
+  $('#credits-preview').textContent=quoted?'Quote required':Number.isFinite(amount)&&amount>=5&&amount<=1000?`${(Math.floor(amount/.7*100)/100).toFixed(2)} credits`:'Enter 5–1,000 USDT';
+  $('#quote-note').textContent=quoted?`${label} payments fund Forge credits for AI outputs and GPU rentals. A live token quote is required.`:'Reference USDT pricing: 0.70 USDT per credit. A live quote is required before payment.';
+}
 $('#credits-form')?.addEventListener('input',updateCreditPreview);
 $('#credits-form')?.addEventListener('change',updateCreditPreview);
 let selectedModel=models[0],width=1024,height=1024;
