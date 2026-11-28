@@ -2,6 +2,9 @@ import { readFile,writeFile,readdir,mkdir,cp } from 'node:fs/promises';
 import { parseHTML } from 'linkedom';
 import { pages } from '../src/pages.js';
 import { heroMarkup } from '../src/hero-markup.js';
+import { createHash } from 'node:crypto';
+const version=async path=>createHash('sha256').update(await readFile(path)).digest('hex').slice(0,12);
+const assetVersions=Object.fromEntries(await Promise.all(['fork.css','bnb-theme.css','app.js'].map(async file=>[file,await version('src/'+file)])));
 await mkdir('dist',{recursive:true});
 await cp('public','dist',{recursive:true});
 await cp('src','dist/app',{recursive:true});
@@ -27,9 +30,9 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
   }
   const route=file==='index.html'?'/':'/'+file.replace('.html','');
   d.documentElement.setAttribute('data-brand','bnb');
-  d.querySelector('meta[name="color-scheme"]')?.setAttribute('content','dark');
+  d.querySelector('meta[name="color-scheme"]')?.setAttribute('content','light');
   d.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(el=>el.remove());
-  d.head.insertAdjacentHTML('beforeend','<meta name="theme-color" content="#0b0e11"><link rel="icon" type="image/png" href="/branding/texel-bnb-avatar.png"><link rel="apple-touch-icon" href="/branding/texel-bnb-avatar.png"><meta property="og:image" content="/branding/texel-bnb-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/branding/texel-bnb-banner.png">');
+  d.head.insertAdjacentHTML('beforeend','<meta name="theme-color" content="#ffffff"><link rel="icon" type="image/png" href="/branding/texel-bnb-avatar.png"><link rel="apple-touch-icon" href="/branding/texel-bnb-avatar.png"><meta property="og:image" content="/branding/texel-bnb-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/branding/texel-bnb-banner.png">');
   for(const logo of d.querySelectorAll('svg')) {
     if(logo.querySelector('#header-logo-mark,#footer-logo-mark'))logo.outerHTML='<img class="bnb-avatar" src="/branding/texel-bnb-avatar.png" alt="" width="40" height="40" decoding="async">';
   }
@@ -68,7 +71,7 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
   }
   for(const node of d.querySelectorAll('main .animate-pulse')){node.setAttribute('data-loading-placeholder','');}
   for(const node of d.querySelectorAll('main [role="status"]')) if(node.textContent.includes('Checking which GPUs')) node.textContent='Select a GPU to review rental options.';
-  d.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/app/fork.css"><link rel="stylesheet" href="/app/bnb-theme.css"><script type="module" src="/app/app.js"></script>');
+  d.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" href="/app/fork.css?v=${assetVersions['fork.css']}"><link rel="stylesheet" href="/app/bnb-theme.css?v=${assetVersions['bnb-theme.css']}"><script type="module" src="/app/app.js?v=${assetVersions['app.js']}"></script>`);
   html=d.toString().replaceAll('Robinhood Chain','BNB Smart Chain').replaceAll('Robinhood','BNB Smart Chain').replaceAll('USDG','USDT').replace(/\bETH\b/g,'BNB').replace(/\$NVDA, \$SPCX, \$ANT, or \$TTEQ/g,'BSC tokens after integration').replace(/0x[a-fA-F0-9]{40}/g,'Contract not configured');
   const target=route==='/'?'dist':'dist'+route;
   await mkdir(target,{recursive:true});await writeFile(target+'/index.html',html);
