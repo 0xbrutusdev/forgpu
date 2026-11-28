@@ -1,6 +1,6 @@
 import { config } from './config.js';
 export class IntegrationUnavailable extends Error {
-  constructor() { super('The BSC backend is not configured. No payment was requested and no compute job was started.'); this.name='IntegrationUnavailable'; }
+  constructor() { super('This action is currently unavailable.'); this.name='IntegrationUnavailable'; }
 }
 export async function request(path, {method='GET',body,signal}={}) {
   if (!config.apiBase) throw new IntegrationUnavailable();

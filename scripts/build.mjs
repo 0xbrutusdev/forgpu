@@ -47,27 +47,27 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
     // Chain-specific products cannot be ported by changing their names.
     for(const heading of d.querySelectorAll('h4')) {
       const text=heading.textContent;
-      const replacements=text.includes('yield of your stocks')?['Optional yield routing','Yield products require a separately deployed BSC integration. No yield product is available in this fork.']:text.includes('Pay with $NVDA')?['Pay with BSC assets','Token swaps require a configured BSC payment router and verified quotes.']:text.includes('Pay with $TEXEL')?['Optional $TEXEL payments','A BSC token and burn contract must be deployed before token payments can be enabled.']:text.includes('x402 per request')?['x402 per request','Per-request payments require a BSC-compatible asset, authorization scheme, and facilitator.']:null;
+      const replacements=text.includes('yield of your stocks')?['Earn','Rewards are coming soon.']:text.includes('Pay with $NVDA')?['Pay with BSC assets','More payment options are coming soon.']:text.includes('Pay with $TEXEL')?['Pay with $TEXEL','Token payments are coming soon.']:text.includes('x402 per request')?['x402 per request','Review the payment requirements for each request.']:null;
       if(replacements){heading.textContent=replacements[0];const p=heading.parentElement.querySelector('p');if(p)p.textContent=replacements[1];}
     }
     const answers={
-      'What is Earn?':'Rewards require a separate BSC deployment. There is no rewards contract or tokenized-stock integration in this fork.',
-      'Is $TEXEL live?':'No BSC $TEXEL deployment is configured. The original chain token address is not used by this fork.',
-      'When can I start?':'You can explore the interface and connect a BSC wallet now. Payments and compute require configured backend services and deployed contracts.',
-      'How do I pay?':'BSC payment interfaces are prepared for USDT and BNB. Payments stay disabled until the contracts and backend are configured.',
+      'What is Earn?':'Earn is an upcoming rewards feature.',
+      'Is $TEXEL live?':'$TEXEL is not available on BNB Smart Chain yet.',
+      'When can I start?':'Connect your wallet to browse models, explore GPUs, and choose your preferences.',
+      'How do I pay?':'Choose a payment method in Billing and review availability before continuing.',
     };
     for(const detail of d.querySelectorAll('details')){const title=detail.querySelector('summary')?.textContent.trim();if(answers[title])detail.querySelector('div').textContent=answers[title];}
     for(const p of d.querySelectorAll('p'))if(/with USDG, ETH, \$TEXEL/.test(p.textContent))p.textContent=p.textContent.replace(/USDG, ETH, \$TEXEL, \$NVDA, \$SPCX, \$ANT, or \$TTEQ/g,'USDT or BNB');
     const hero=d.querySelector('#top .relative.aspect-\\[1\\/0\\.875\\]');
     if(hero)hero.outerHTML=heroMarkup;
   }
-  for(const el of d.querySelectorAll('[id="earn"],[id="token"],[id="texel"]')) el.innerHTML='<div class="bsc-card"><h2>BSC integrations</h2><p>Token, rewards, and settlement contracts have not been deployed for this fork.</p><a href="/docs#integration">Integration status</a></div>';
+  for(const el of d.querySelectorAll('[id="earn"],[id="token"],[id="texel"]')) el.innerHTML=`<div class="bsc-card"><h2>${el.id==='earn'?'Earn':'$TEXEL'}</h2><p>Coming soon.</p></div>`;
   if (pages[route]) d.querySelector('main').innerHTML=pages[route];
   for (const button of d.querySelectorAll('button[disabled]')) {
     if (/Rent/.test(button.textContent)) {button.removeAttribute('disabled');button.removeAttribute('aria-busy');button.setAttribute('data-rent',button.getAttribute('aria-label')?.replace(/^Rent /,'')||'texel/auto');}
   }
   for(const node of d.querySelectorAll('main .animate-pulse')){node.setAttribute('data-loading-placeholder','');}
-  for(const node of d.querySelectorAll('main [role="status"]')) if(node.textContent.includes('Checking which GPUs')) node.textContent='Reference prices. Live availability requires a configured provider.';
+  for(const node of d.querySelectorAll('main [role="status"]')) if(node.textContent.includes('Checking which GPUs')) node.textContent='Select a GPU to review rental options.';
   d.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="/app/fork.css"><link rel="stylesheet" href="/app/bnb-theme.css"><script type="module" src="/app/app.js"></script>');
   html=d.toString().replaceAll('Robinhood Chain','BNB Smart Chain').replaceAll('Robinhood','BNB Smart Chain').replaceAll('USDG','USDT').replace(/\bETH\b/g,'BNB').replace(/\$NVDA, \$SPCX, \$ANT, or \$TTEQ/g,'BSC tokens after integration').replace(/0x[a-fA-F0-9]{40}/g,'Contract not configured');
   const target=route==='/'?'dist':'dist'+route;
