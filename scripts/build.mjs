@@ -1,6 +1,7 @@
 import { readFile,writeFile,readdir,mkdir,cp } from 'node:fs/promises';
 import { parseHTML } from 'linkedom';
 import { pages } from '../src/pages.js';
+import { heroMarkup } from '../src/hero-markup.js';
 await mkdir('dist',{recursive:true});
 await cp('public','dist',{recursive:true});
 await cp('src','dist/app',{recursive:true});
@@ -41,7 +42,7 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
     for(const detail of d.querySelectorAll('details')){const title=detail.querySelector('summary')?.textContent.trim();if(answers[title])detail.querySelector('div').textContent=answers[title];}
     for(const p of d.querySelectorAll('p'))if(/with USDG, ETH, \$TEXEL/.test(p.textContent))p.textContent=p.textContent.replace(/USDG, ETH, \$TEXEL, \$NVDA, \$SPCX, \$ANT, or \$TTEQ/g,'USDT or BNB');
     const hero=d.querySelector('#top .relative.aspect-\\[1\\/0\\.875\\]');
-    if(hero){const logo=d.querySelector('a[aria-label="Texel, homepage"] svg')?.cloneNode(true);if(logo){logo.setAttribute('class','bsc-hero-mark');hero.append(logo);hero.classList.add('bsc-hero');}}
+    if(hero)hero.outerHTML=heroMarkup;
   }
   for(const el of d.querySelectorAll('[id="earn"],[id="token"],[id="texel"]')) el.innerHTML='<div class="bsc-card"><h2>BSC integrations</h2><p>Token, rewards, and settlement contracts have not been deployed for this fork.</p><a href="/docs#integration">Integration status</a></div>';
   if (pages[route]) d.querySelector('main').innerHTML=pages[route];

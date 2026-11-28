@@ -1,0 +1,19 @@
+{
+  "origin": "https://texel.run",
+  "captured": "2026-11-27",
+  "description": "Original GPU geometry, line draw-in, foil shaders, float and pointer tilt. Only module registration adapted; no upstream app, analytics, wallet or API code.",
+  "sources": [
+    {
+      "url": "https://texel.run/_next/static/chunks/2td6aa0-dtr9s.js",
+      "sha256": "9ce0910f522f9ec2439db18befc2a2b497ed148c79ac8f6b1ff3cb23f077b9b7"
+    },
+    {
+      "url": "https://texel.run/_next/static/chunks/25yvefp7lbyk2.js",
+      "sha256": "50b47b0572afbed930bddd94f2f2fe093ba40dbf42476f6d6dd2359aeac1e00e"
+    },
+    {
+      "url": "https://texel.run/_next/static/chunks/3-35voxvwra9h.js",
+      "sha256": "a51442ae660e05d9ecd95c04b2296f4f4a3298caf763143702f7295db4a04df1"
+    }
+  ]
+}

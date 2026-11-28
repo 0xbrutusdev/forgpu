@@ -1,9 +1,12 @@
 import {config} from './config.js';
 import {connect} from './wallet.js';
 import {models} from './models.js';
+import {initHero} from './hero.js';
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const path=location.pathname.replace(/\/$/,'')||'/';
+let disposeHero=initHero();
+window.addEventListener('pageshow',event=>{if(event.persisted){disposeHero();disposeHero=initHero();}});
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let account=null,provider=null,connecting=false,previewUrl=null;
 const discovered=new Map();
@@ -101,4 +104,4 @@ if(path==='/playground'||path==='/3d')$('main form [data-connect]')?.setAttribut
 $$('header a').filter(x=>x.textContent.trim()==='Connect wallet').forEach(x=>x.setAttribute('data-connect',''));
 if(path==='/playground'){const desired=models.find(m=>m.id===new URLSearchParams(location.search).get('model'))||models[0];renderModels(desired.kind,desired.id);const radio=$$('main fieldset [role="radio"]').find(x=>x.textContent.trim()===desired.kind);if(radio){const group=radio.closest('[role="radiogroup"]');$$('[role="radio"]',group).forEach(x=>{x.setAttribute('aria-checked',String(x===radio));x.tabIndex=x===radio?0:-1;});}}
 const banner=document.createElement('div');banner.className='bsc-banner';banner.innerHTML='BSC fork · <a href="/docs#integration">Integration preview</a>';document.body.append(banner);
-window.addEventListener('pagehide',()=>{if(previewUrl)URL.revokeObjectURL(previewUrl);detach();});
+window.addEventListener('pagehide',()=>{if(previewUrl)URL.revokeObjectURL(previewUrl);detach();disposeHero();});

@@ -1,6 +1,8 @@
 # BSC integration contract
 
-This checkout is a frontend fork of the public Texel site, captured on 2026-11-27. It is not a fork of Texel's private source, contracts, or backend. Public SSR layouts, typography, inline artwork, catalog, and GPU pricing are retained. Next.js scripts, upstream API access, analytics, and original payment addresses are removed. Private account layouts are reconstructed. The client-rendered home hero artwork is not available in the captured HTML; browser visual QA is still required.
+This checkout is a frontend fork of the public Texel site, captured on 2026-11-27. It is not a fork of Texel's private source, contracts, or backend. Public SSR layouts, typography, inline artwork, catalog, and GPU pricing are retained. Next.js application scripts, upstream API access, analytics, and original payment addresses are removed. Private account layouts are reconstructed. The original procedural WebGL GPU hero is isolated in `public/vendor/gpu-art.js`, with provenance hashes and the Three.js license. Its line draw-in, foil shader, floating motion and pointer tilt are preserved. Browser visual QA is still required.
+
+The GPU hero is responsive down to phone widths, lazy-loads its renderer near the viewport, respects reduced motion, and disposes its resources on navigation. An inline wireframe SVG remains visible when WebGL fails. Responsive adjustments include 44px mobile controls, 16px form inputs, one-column account layouts and bounded scrolling dialogs. Automated DOM/module tests cover hero lifecycle and structural responsive rules; they do not replace device/browser rendering checks. The browser test tool failed to initialize during this update.
 
 ## Current behavior
 

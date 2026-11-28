@@ -1,0 +1,9 @@
+// Wireframe fallback for browsers without WebGL. The live artwork uses Texel's
+// original procedural 3D geometry and shader, not this illustration.
+function card(index){
+  const y=125+index*90,front=125*.38+y;
+  const fan=Array.from({length:7},(_,i)=>`<path d="M252 65 Q266 42 288 48 Q280 63 259 69" transform="rotate(${i*360/7} 250 62.5)"/>`).join('');
+  const fins=Array.from({length:34},(_,i)=>{const x=173+i*6.7;const yy=front-(x-155)*.477;return`<path d="M${x} ${yy+8}v30"/>`;}).join('');
+  return `<g opacity="${index===1?'.65':'.26'}"><path d="M155 ${front}L419 ${y-78.5}v48L155 ${front+48}Z" fill="${index===1?'url(#gpu-fallback-foil)':'#fff'}" stroke="#626a77"/><g stroke="#66707d" stroke-width=".55" fill="none">${fins}<path d="M60 ${y}L155 ${front}v48L60 ${y+48}Z"/><path d="M60 ${y+48}v-48l6-3v48Z"/><path d="M73 ${y+15}l14 7v6l-14-7Zm21 10 14 7v6l-14-7Zm21 10 14 7v6l-14-7Z"/></g><g transform="matrix(.88 -.42 .76 .38 60 ${y})" fill="#fff" stroke="#626a77" stroke-width=".7"><rect width="300" height="125" rx="12"/><rect x="8" y="8" width="284" height="109" rx="8"/><path d="M140 8 180 117M290 8 110 117" fill="none"/><circle cx="250" cy="62.5" r="48"/><circle cx="250" cy="62.5" r="43"/><circle cx="250" cy="62.5" r="15" fill="${index===1?'url(#gpu-fallback-foil)':'#fff'}"/><g fill="none">${fan}</g></g></g>`;
+}
+export const heroMarkup=`<div class="bsc-gpu-hero" data-gpu-hero data-renderer="fallback" role="img" aria-label="Three floating wireframe GPUs with an animated iridescent center card"><div class="bsc-gpu-fallback" aria-hidden="true"><svg viewBox="0 0 500 440" fill="none"><defs><linearGradient id="gpu-fallback-foil"><stop stop-color="#7fbfff"/><stop offset=".3" stop-color="#e4f1ff"/><stop offset=".52" stop-color="#ffc08a"/><stop offset=".74" stop-color="#ff9fbf"/><stop offset="1" stop-color="#c3adf7"/></linearGradient></defs>${[2,1,0].map(card).join('')}</svg></div><div class="bsc-gpu-canvas" data-gpu-canvas></div></div>`;
