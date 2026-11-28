@@ -1,6 +1,6 @@
-# Texel BSC frontend fork
+# Forge on BNB Chain
 
-A locally editable adaptation of [texel.run](https://texel.run/) for BNB Smart Chain. Preserves the public HTML/CSS/font assets and reconstructs wallet-gated account screens. This is a frontend and integration scaffold, not a deployed compute or payment platform.
+Forge is an onchain GPU cloud frontend for BNB Chain, adapted from [texel.run](https://texel.run/) for BNB Smart Chain. Preserves the public HTML/CSS/font assets and reconstructs wallet-gated account screens. This is a frontend and integration scaffold, not a deployed compute or payment platform.
 
 Requires Node.js 22+. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
 

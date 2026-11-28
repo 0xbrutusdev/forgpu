@@ -7,6 +7,7 @@ const routes=['','catalog','playground','3d','outputs','marketplace','instances'
 test('all generated routes use local modules and contain no upstream runtime or legacy chain',async()=>{
   for(const route of routes){const text=await readFile(`dist/${route?route+'/':''}index.html`,'utf8');const{document:d}=parseHTML(text);
     assert.ok(d.querySelector('main'),route);assert.ok(d.querySelector('script[src^="/app/app.js?v="]'),route);
+    assert.doesNotMatch(text,/texel/i,`${route}: legacy brand in generated content`);
     assert.doesNotMatch(text,/Robinhood|4663|0x1237|self\.__next|<script[^>]+src="\/_next|0x[a-f\d]{40}/i,route);
     assert.equal(d.querySelectorAll('[id^="S:"],template[id^="B:"]').length,0,route);
     for(const node of d.querySelectorAll('[src],link[rel="stylesheet"],a[href]')){

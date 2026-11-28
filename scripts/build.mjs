@@ -32,9 +32,9 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
   d.documentElement.setAttribute('data-brand','bnb');
   d.querySelector('meta[name="color-scheme"]')?.setAttribute('content','light');
   d.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]').forEach(el=>el.remove());
-  d.head.insertAdjacentHTML('beforeend','<meta name="theme-color" content="#ffffff"><link rel="icon" type="image/png" href="/branding/texel-bnb-avatar.png"><link rel="apple-touch-icon" href="/branding/texel-bnb-avatar.png"><meta property="og:image" content="/branding/texel-bnb-banner.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/branding/texel-bnb-banner.png">');
+  d.head.insertAdjacentHTML('beforeend','<meta name="theme-color" content="#ffffff"><link rel="icon" type="image/png" href="/branding/forge-bnb-avatar.png"><link rel="apple-touch-icon" href="/branding/forge-bnb-avatar.png"><meta property="og:site_name" content="Forge"><meta property="og:title" content="Forge — The onchain GPU cloud"><meta property="og:image" content="/branding/forge-bnb-banner.png"><meta property="og:image:alt" content="Forge on BNB Chain"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/branding/forge-bnb-banner.png">');
   for(const logo of d.querySelectorAll('svg')) {
-    if(logo.querySelector('#header-logo-mark,#footer-logo-mark'))logo.outerHTML='<img class="bnb-avatar" src="/branding/texel-bnb-avatar.png" alt="" width="40" height="40" decoding="async">';
+    if(logo.querySelector('#header-logo-mark,#footer-logo-mark,#route-texel-mark'))logo.outerHTML='<img class="bnb-avatar" src="/branding/forge-bnb-avatar.png" alt="" width="40" height="40" decoding="async">';
   }
   // Replace explicit light surfaces while retaining semantic utility behavior.
   for(const element of d.querySelectorAll('[class]')){
@@ -64,7 +64,7 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
     const hero=d.querySelector('#top .relative.aspect-\\[1\\/0\\.875\\]');
     if(hero)hero.outerHTML=heroMarkup;
   }
-  for(const el of d.querySelectorAll('[id="earn"],[id="token"],[id="texel"]')) el.innerHTML=`<div class="bsc-card"><h2>${el.id==='earn'?'Earn':'$TEXEL'}</h2><p>Coming soon.</p></div>`;
+  for(const el of d.querySelectorAll('[id="earn"],[id="token"],[id="texel"]')) el.innerHTML=el.id==='earn'?'<div class="bsc-card"><h2>Earn</h2><p>Coming soon.</p></div>':'<div class="bsc-card forge-token-card"><img src="/branding/forge-token.png" width="128" height="128" alt="Forge token" loading="lazy"><div><h2>$FORGE</h2><p>Coming soon.</p></div></div>';
   if (pages[route]) d.querySelector('main').innerHTML=pages[route];
   for (const button of d.querySelectorAll('button[disabled]')) {
     if (/Rent/.test(button.textContent)) {button.removeAttribute('disabled');button.removeAttribute('aria-busy');button.setAttribute('data-rent',button.getAttribute('aria-label')?.replace(/^Rent /,'')||'texel/auto');}
@@ -73,6 +73,9 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
   for(const node of d.querySelectorAll('main [role="status"]')) if(node.textContent.includes('Checking which GPUs')) node.textContent='Select a GPU to review rental options.';
   d.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" href="/app/fork.css?v=${assetVersions['fork.css']}"><link rel="stylesheet" href="/app/bnb-theme.css?v=${assetVersions['bnb-theme.css']}"><script type="module" src="/app/app.js?v=${assetVersions['app.js']}"></script>`);
   html=d.toString().replaceAll('Robinhood Chain','BNB Smart Chain').replaceAll('Robinhood','BNB Smart Chain').replaceAll('USDG','USDT').replace(/\bETH\b/g,'BNB').replace(/\$NVDA, \$SPCX, \$ANT, or \$TTEQ/g,'BSC tokens after integration').replace(/0x[a-fA-F0-9]{40}/g,'Contract not configured');
+  // Brand every generated route, including captured headings, ARIA labels and metadata.
+  // Keep the source captures and vendor provenance intact for attribution.
+  html=html.replace(/texel\.run/gi,'Forge').replace(/texel/g,'forge').replace(/Texel/g,'Forge').replace(/TEXEL/g,'FORGE');
   const target=route==='/'?'dist':'dist'+route;
   await mkdir(target,{recursive:true});await writeFile(target+'/index.html',html);
 }

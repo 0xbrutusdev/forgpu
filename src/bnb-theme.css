@@ -36,6 +36,8 @@ html,body{background:var(--page);color:var(--ink)}
 dialog::backdrop{background:#181a203d}
 .bnb-avatar{display:block;flex:none;width:2rem;height:2rem;border-radius:.5rem;object-fit:cover;box-shadow:0 0 0 1px #f0b90b40}
 footer .bnb-avatar{width:2.75rem;height:2.75rem;border-radius:.7rem}
+.forge-token-card{display:flex;align-items:center;gap:1.5rem}
+.forge-token-card img{flex:none;width:6rem;height:6rem;border-radius:1rem}
 #top{background:radial-gradient(ellipse at 80% 15%,#f0b90b0c,transparent 48%),#ffffff}
 #routing{background:radial-gradient(ellipse at 10% 50%,#f0b90b08,transparent 50%),var(--page)}
 .bsc-card{background:var(--surface);color:var(--ink);box-shadow:var(--card-shadow)}
