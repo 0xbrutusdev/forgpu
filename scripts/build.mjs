@@ -23,6 +23,7 @@ for (const file of (await readdir('reference')).filter(f=>f.endsWith('.html'))) 
     stream.remove();
   }
   for (const node of d.querySelectorAll('script,link[as="script"],link[rel="canonical"],link[rel="manifest"],meta[property^="og:"],meta[name^="twitter:"]')) node.remove();
+  for (const button of d.querySelectorAll('button[aria-label="Open Texel Support"]')) button.remove();
   // Remove legacy chain addresses and integrations, including purchase links.
   for (const link of d.querySelectorAll('a[href]')) {
     const href=link.getAttribute('href');

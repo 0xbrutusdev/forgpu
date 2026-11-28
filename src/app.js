@@ -50,7 +50,6 @@ document.addEventListener('click',event=>{
   if(button.hasAttribute('data-connect')||label==='Connect wallet')return walletDialog();
   if(label==='Search')return openSearch();
   if(label==='Open the menu')return $('dialog:not([aria-label])')?.showModal();
-  if(label==='Open Forge Support')return showModal('Support','<p>Find answers about credits, models, GPU rentals, and your wallet in the docs.</p><a class="bsc-button" href="/docs">Open docs</a>');
   if(button.hasAttribute('data-rent'))return rental(button);
   if(button.hasAttribute('data-amount')){$('#credits-form [name="amount"]').value=button.dataset.amount;updateCreditPreview();return;}
   if(button.hasAttribute('data-remove-key')){const keys=read('texel-bsc:ssh',[]).filter(x=>x.id!==button.dataset.removeKey);if(save('texel-bsc:ssh',keys))renderSSH();return;}
