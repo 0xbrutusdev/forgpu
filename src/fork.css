@@ -7,7 +7,7 @@
 #bsc-modal{max-width:32rem;width:calc(100% - 2rem);margin:auto;border:0;border-radius:1rem;padding:0}#bsc-modal .bsc-card{margin:0;box-shadow:none}.bsc-close{float:right;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer}.bsc-toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);z-index:100;background:#172338;color:white;max-width:calc(100% - 2rem);padding:.9rem 1.3rem;border-radius:.7rem;box-shadow:0 5px 30px #0002;font-size:.9rem}
 .bsc-banner{position:fixed;bottom:.6rem;left:.6rem;z-index:25;font-size:.75rem;background:#fffffff0;backdrop-filter:blur(10px);box-shadow:0 0 0 1px #14223315;border-radius:.4rem;padding:.35rem .65rem;color:#657083}.bsc-banner a{text-decoration:underline}.bsc-rental-grid{display:grid;gap:.6rem}.bsc-card img{max-height:16rem;object-fit:contain;border-radius:.5rem}
 .bsc-gpu-hero{position:relative;isolation:isolate;width:100%;max-width:32rem;aspect-ratio:1/.875;margin-inline:auto;min-width:0;pointer-events:none}
-.bsc-gpu-canvas{position:absolute;inset:0}.bsc-gpu-fallback{position:absolute;inset:0;transition:opacity .3s}.bsc-gpu-fallback svg{display:block;width:100%;height:100%}.bsc-gpu-hero[data-renderer="webgl"] .bsc-gpu-fallback{opacity:0}
+.bsc-gpu-canvas{position:absolute;inset:0;opacity:0}.bsc-gpu-hero[data-renderer="webgl"] .bsc-gpu-canvas{opacity:1}
 /* Keep the GPU visible on phones; the upstream hero hid it below 1024px. */
 @media(max-width:1023px){#top>.mx-auto>.grid{gap:1.5rem}.bsc-gpu-hero{max-width:27rem;aspect-ratio:1/.8}}
 /* Protect the original layouts as well as the reconstructed account screens. */

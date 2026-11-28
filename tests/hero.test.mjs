@@ -20,16 +20,16 @@ test('GPU renderer loads on visibility, applies reduced motion and releases reso
   h.media.matches=false;h.motion();await tick();assert.equal(disposed,1);assert.equal(options.reducedMotion,false);
   stop();assert.equal(disposed,2);
 });
-test('unavailable WebGL keeps the fallback illustration',async()=>{
+test('unavailable WebGL does not reveal an alternate illustration',async()=>{
   const h=harness(),warnings=[];const old=console.warn;console.warn=(...args)=>warnings.push(args);
-  try{const stop=initHero(h.root,async()=>({mountGpuArt(){throw new Error('WebGL unavailable');}}));h.visible();await tick();assert.equal(h.root.dataset.renderer,'fallback');assert.equal(warnings.length,1);stop();}finally{console.warn=old;}
+  try{const stop=initHero(h.root,async()=>({mountGpuArt(){throw new Error('WebGL unavailable');}}));h.visible();await tick();assert.equal(h.root.dataset.renderer,'unavailable');assert.equal(h.root.querySelector('[data-gpu-canvas]').childElementCount,0);assert.equal(warnings.length,1);stop();}finally{console.warn=old;}
 });
 test('leaving before the lazy renderer resolves prevents mounting',async()=>{
   const h=harness();let resolve,mounted=false;const stop=initHero(h.root,()=>new Promise(r=>resolve=r));h.visible();stop();resolve({mountGpuArt(){mounted=true;}});await tick();assert.equal(mounted,false);
 });
 test('generated hero remains visible at mobile breakpoints with all local renderer dependencies',async()=>{
   const{document}=parseHTML(await readFile('dist/index.html','utf8'));
-  const hero=document.querySelector('[data-gpu-hero]');assert.ok(hero);assert.ok(hero.querySelector('[data-gpu-canvas]'));assert.ok(hero.querySelector('svg'));
+  const hero=document.querySelector('[data-gpu-hero]');assert.ok(hero);assert.ok(hero.querySelector('[data-gpu-canvas]'));assert.equal(hero.dataset.renderer,'loading');assert.equal(hero.querySelector('svg,img'),null,'Initial HTML must not display the old GPU artwork.');
   assert.doesNotMatch(hero.className,/hidden|bsc-hero-mark/);
   const css=await readFile('src/fork.css','utf8');assert.match(css,/@media\(max-width:639px\)/);assert.match(css,/font-size:1rem/);assert.match(css,/max-height:calc\(100dvh - 2rem\)/);assert.match(css,/prefers-reduced-motion:reduce/);
   const{mountGpuArt}=await import('../public/vendor/gpu-art.js');assert.equal(typeof mountGpuArt,'function');

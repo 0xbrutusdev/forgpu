@@ -1,7 +1,7 @@
 import {config} from './config.js';
 import {connect} from './wallet.js';
 import {models} from './models.js';
-import {initHero} from './hero.js?v=realistic-1';
+import {initHero} from './hero.js?v=realistic-2';
 const $=(s,root=document)=>root.querySelector(s);
 const $$=(s,root=document)=>[...root.querySelectorAll(s)];
 const path=location.pathname.replace(/\/$/,'')||'/';
