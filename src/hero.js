@@ -1,5 +1,5 @@
 /** The renderer is lazy-loaded only where the hero is visible. */
-export function initHero(root=document.querySelector('[data-gpu-hero]'),loadRenderer=()=>import('/vendor/gpu-art.js')) {
+export function initHero(root=document.querySelector('[data-gpu-hero]'),loadRenderer=()=>import('/vendor/gpu-realistic.js')) {
   if(!root)return()=>{};
   const host=root.querySelector('[data-gpu-canvas]');
   let disposed=false,cleanup=null,generation=0,started=false;
